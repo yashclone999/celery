@@ -1,0 +1,21 @@
+# Dockerfile.web
+# This Dockerfile is specific to the FastAPI web service.
+
+# Use an official Python runtime as a parent image
+FROM python:3.10-slim
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Copy the requirements file into the container
+COPY requirements.txt .
+
+# Install any needed packages
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the FastAPI app code
+COPY app/ ./app
+COPY celery_app/ ./celery_app
+
+# Set the Python path to include the current directory so it can find the 'app' module
+ENV PYTHONPATH=/app:$PYTHONPATH

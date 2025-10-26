@@ -1,0 +1,30 @@
+# On Machine 1: The FastAPI Web App and Redis Broker
+# Save this as docker-compose.yml on the first machine.
+
+version: '3.8'
+
+services:
+  web:
+    # Build the web service using its specific Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    # The command to run the FastAPI app with Uvicorn
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    # Map the container port 8000 to the host port 8000
+    ports:
+      - "8000:8000"
+    # Ensure the web app waits for Redis to be ready
+    depends_on:
+      - redis
+    # Set the environment variables
+    environment:
+      # The Celery app still uses the service name here to connect to Redis
+      - REDIS_HOST=redis
+
+  redis:
+    # Use the official Redis image from Docker Hub
+    image: "redis:alpine"
+    # Expose the default Redis port
+    ports:
+      - "6379:6379"

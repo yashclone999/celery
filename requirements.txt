@@ -1,0 +1,8 @@
+# requirements.txt
+# Python dependencies for the project
+
+fastapi
+uvicorn[standard]
+celery
+redis
+gevent

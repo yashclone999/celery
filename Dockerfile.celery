@@ -1,0 +1,21 @@
+# Dockerfile.celery
+# This Dockerfile is specific to the Celery worker service.
+
+# Use an official Python runtime as a parent image
+FROM python:3.10-slim
+
+# Set the working directory in the container
+WORKDIR /app
+
+# Copy the requirements file into the container
+COPY requirements.txt .
+
+# Install any needed packages
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the Celery app code
+COPY celery_app/ ./celery_app
+COPY app/ ./app
+
+# Set the Python path to include the current directory so it can find the 'app' module
+ENV PYTHONPATH=/app:$PYTHONPATH

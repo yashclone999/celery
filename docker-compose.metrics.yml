@@ -1,0 +1,19 @@
+# On Machine 2: The Celery Worker
+# Save this as docker-compose.yml on the second machine.
+
+version: '3.8'
+
+services:
+  celery_worker:
+    # Build the Celery worker using its specific Dockerfile
+    build:
+      context: .
+      dockerfile: Dockerfile.celery
+    # The command to start the Celery worker
+    command: celery -A celery_app.tasks worker --loglevel=info -P gevent -c 10
+    # The Celery worker no longer depends on a `redis` service in this file.
+    # It must connect to the Redis service on the other machine.
+    environment:
+      # **IMPORTANT**: Replace <REDIS_MACHINE_IP_ADDRESS> with the actual IP
+      # address of the machine running the Redis service.
+      - REDIS_HOST=172.19.160.1

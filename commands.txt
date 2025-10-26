@@ -1,0 +1,10 @@
+docker compose -f docker-compose.metrics.yml up --build
+
+Windows
+(Get-NetIPAddress -AddressFamily IPv4).IPAddress
+
+windows
+Invoke-WebRequest -Method POST -Uri "http://172.19.160.1:8000/log-packet" -Headers @{ "Content-Type" = "application/json" } -Body '{ "timestamp": "2025-08-16T12:00:00Z", "message": "User login attempt from IP 1.2.3.4" }'
+
+Linux
+curl -X POST "http://172.19.160.1/log-packet" -H "Content-Type: application/json" -d '{ "timestamp": "2025-08-16T12:00:00Z", "message": "User login attempt from IP 1.2.3.4"}'
